@@ -147,18 +147,6 @@ jobs:
       working-directory: ${{ steps.pwd.outputs.workspace-folder }}
       continue-on-error: true
 
-    - name: Locate TWRP Theme Resources
-      run: |
-        echo "========== DEVICE TREE =========="
-        find device/alps/oppo6891 \( -iname "splash.xml" -o -iname "portrait.xml" -o -iname "twres" \)
-
-        echo "========== RECOVERY SOURCE =========="
-        find bootable/recovery \( -iname "splash.xml" -o -iname "portrait.xml" -o -iname "twres" \) 2>/dev/null || true
-
-        echo "========== TWRP VENDOR =========="
-        find vendor/twrp \( -iname "splash.xml" -o -iname "portrait.xml" -o -iname "twres" \) 2>/dev/null || true
-      working-directory: workspace
-
     - name: Set Swap Space
       uses: pierotofy/set-swap-space@master
       with:
