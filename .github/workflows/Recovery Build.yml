@@ -146,6 +146,27 @@ jobs:
         repo sync -j$(nproc --all)
       working-directory: ${{ steps.pwd.outputs.workspace-folder }}
       continue-on-error: true
+    - name: Check TWRP Configuration
+      run: |
+        echo "========== TWRP CONFIG =========="
+        ls -la vendor/twrp || true
+
+        echo "========== OMNI CONFIG =========="
+        ls -la vendor/omni || true
+
+        echo "========== COMMON CONFIG FILES =========="
+        find vendor -maxdepth 5 -name "common.mk" -print 2>/dev/null || true
+
+        echo "========== TWRP CONFIG REFERENCES =========="
+        grep -R -n "vendor/twrp/config/common.mk" \
+          device/alps/oppo6891 2>/dev/null || true
+
+        echo "========== DEPENDENCY FILE =========="
+        cat device/alps/oppo6891/twrp.dependencies 2>/dev/null || true
+
+        echo "========== PRODUCT CONFIG =========="
+        cat device/alps/oppo6891/twrp_oppo6891.mk
+      working-directory: workspace
 
     - name: Set Swap Space
       uses: pierotofy/set-swap-space@master
