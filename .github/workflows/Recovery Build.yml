@@ -147,50 +147,65 @@ jobs:
       working-directory: ${{ steps.pwd.outputs.workspace-folder }}
       continue-on-error: true
 
-    - name: Inspect TWRP DRM Source
-      shell: bash
+    - name: Patch DRM CRTC Null Checks
       working-directory: workspace
+      shell: bash
       run: |
           set -euo pipefail
 
-          echo "===== Current directory ====="
-          pwd
+          FILE="bootable/recovery/minui/graphics_drm.cpp"
 
-          echo "===== Locate graphics_drm.cpp ====="
-          FILE="$(find . -type f -name 'graphics_drm.cpp' -print -quit 2>/dev/null || true)"
-
-          if [ -z "$FILE" ]; then
-            echo "ERROR: graphics_drm.cpp was not found."
-            echo "===== Recovery directory candidates ====="
-            find . -maxdepth 5 -type d \( -iname '*recovery*' -o -iname '*minui*' \) -print | head -80
-            echo "===== DRM source candidates ====="
-            find . -type f \( -iname '*drm*.cpp' -o -iname '*drm*.h' \) -print | head -80
+          if [ ! -f "$FILE" ]; then
+            echo "ERROR: DRM source not found: $FILE"
             exit 1
           fi
 
-          echo "Found: $FILE"
+          python3 - <<'PY'
+          from pathlib import Path
 
-          echo "===== Connector selection ====="
-          grep -n -A35 -B10 "kConnectorPriority" "$FILE" || true
-          
-          echo "===== Connector helper functions ====="
-          grep -n -A65 -B10 "find_used_connector_by_type" "$FILE" || true
+          path = Path("bootable/recovery/minui/graphics_drm.cpp")
+          source = path.read_text()
 
-          echo "===== First connected connector ====="
-          grep -n -A45 -B10 "find_first_connected_connector" "$FILE" || true
+          old = """void MinuiBackendDrm::DisableNonMainCrtcs(int fd, drmModeRes* resources, drmModeCrtc* main_crtc) {
+            for (int i = 0; i < resources->count_connectors; i++) {
+              drmModeConnector* connector = drmModeGetConnector(fd, resources->connectors[i]);
+              drmModeCrtc* crtc = find_crtc_for_connector(fd, resources, connector);
+              if (crtc->crtc_id != main_crtc->crtc_id) {
+                DrmDisableCrtc(fd, crtc);
+              }
+              drmModeFreeCrtc(crtc);
+            }
+          }"""
 
-          echo "===== DRM initialization ====="
-          grep -n -A120 "MinuiBackendDrm::Init" "$FILE" || true
+          new = """void MinuiBackendDrm::DisableNonMainCrtcs(int fd, drmModeRes* resources, drmModeCrtc* main_crtc) {
+            if (!resources || !main_crtc) return;
 
-          echo "===== DisableNonMainCrtcs ====="
-          grep -n -A25 -B5 "DisableNonMainCrtcs" "$FILE" || true
-          
-          echo "===== CRTC handling ====="
-          grep -n -A45 -B10 "disable_non_main_crtcs" "$FILE" || true
+            for (int i = 0; i < resources->count_connectors; i++) {
+              drmModeConnector* connector = drmModeGetConnector(fd, resources->connectors[i]);
+              if (!connector) continue;
 
-          echo "===== Writeback handling ====="
-          grep -n "WRITEBACK" "$FILE" || true
-      
+              drmModeCrtc* crtc = find_crtc_for_connector(fd, resources, connector);
+              drmModeFreeConnector(connector);
+
+              if (!crtc) continue;
+
+              if (crtc->crtc_id != main_crtc->crtc_id) {
+                DrmDisableCrtc(fd, crtc);
+              }
+
+              drmModeFreeCrtc(crtc);
+            }
+          }"""
+
+          if old not in source:
+              raise SystemExit("ERROR: Original function did not match; source unchanged.")
+
+          path.write_text(source.replace(old, new, 1))
+          print("DRM CRTC null checks patched successfully.")
+          PY
+
+          grep -n -A25 "DisableNonMainCrtcs" "$FILE"
+
     - name: Set Swap Space
       uses: pierotofy/set-swap-space@master
       with:
