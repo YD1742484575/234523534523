@@ -147,17 +147,50 @@ jobs:
       working-directory: ${{ steps.pwd.outputs.workspace-folder }}
       continue-on-error: true
 
-    - name: Inspect Minui Backend
+    - name: Patch DRM Connector Null Checks
       working-directory: workspace
       run: |
-       echo "===== graphics.cpp 600-655 ====="
-       sed -n '600,655p' bootable/recovery/minui/graphics.cpp
+        python3 - <<'PY'
+        from pathlib import Path
 
-       echo "===== graphics_drm.cpp 270-390 ====="
-       sed -n '270,390p' bootable/recovery/minui/graphics_drm.cpp
+        p = Path("bootable/recovery/minui/graphics_drm.cpp")
+        s = p.read_text()
 
-       echo "===== framebuffer devices ====="
-       grep -R -n -E "MinuiBackendFbdev|MinuiBackendDrm" bootable/recovery/minui/
+        start = s.index("void MinuiBackendDrm::DisableNonMainCrtcs(")
+        end = s.index("\nGRSurface* MinuiBackendDrm::Init()", start)
+
+        replacement = """void MinuiBackendDrm::DisableNonMainCrtcs(
+            int fd, drmModeRes* resources, drmModeCrtc* main_crtc) {
+          if (!resources || !main_crtc) return;
+
+          for (int i = 0; i < resources->count_connectors; i++) {
+            drmModeConnector* connector =
+                drmModeGetConnector(fd, resources->connectors[i]);
+
+            if (!connector) continue;
+
+            drmModeCrtc* crtc =
+                find_crtc_for_connector(fd, resources, connector);
+
+            drmModeFreeConnector(connector);
+
+            if (!crtc) continue;
+
+            if (crtc->crtc_id != main_crtc->crtc_id) {
+              DrmDisableCrtc(fd, crtc);
+            }
+
+            drmModeFreeCrtc(crtc);
+          }
+        }
+        """
+        p.write_text(s[:start] + replacement + s[end:])
+        print("DRM null-check patch applied")
+        PY
+
+        echo "===== Verify patch ====="
+        sed -n '274,315p' bootable/recovery/minui/graphics_drm.cpp
+
     - name: Set Swap Space
       uses: pierotofy/set-swap-space@master
       with:
