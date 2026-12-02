@@ -172,7 +172,19 @@ jobs:
 
           echo "===== Connector selection ====="
           grep -n -A35 -B10 "kConnectorPriority" "$FILE" || true
+          
+          echo "===== Connector helper functions ====="
+          grep -n -A65 -B10 "find_used_connector_by_type" "$FILE" || true
 
+          echo "===== First connected connector ====="
+          grep -n -A45 -B10 "find_first_connected_connector" "$FILE" || true
+
+          echo "===== DRM initialization ====="
+          grep -n -A120 "MinuiBackendDrm::Init" "$FILE" || true
+
+          echo "===== DisableNonMainCrtcs ====="
+          grep -n -A25 -B5 "DisableNonMainCrtcs" "$FILE" || true
+          
           echo "===== CRTC handling ====="
           grep -n -A45 -B10 "disable_non_main_crtcs" "$FILE" || true
 
