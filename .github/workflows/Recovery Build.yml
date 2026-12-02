@@ -147,6 +147,15 @@ jobs:
       working-directory: ${{ steps.pwd.outputs.workspace-folder }}
       continue-on-error: true
 
+    - name: Check TWRP DRM Backend
+      working-directory: workspace
+      run: |
+        echo "===== graphics.cpp ====="
+        grep -n -E "MinuiBackendDrm|MinuiBackendFbdev|Using drm|Using fbdev" bootable/recovery/minui/graphics.cpp || true
+
+        echo "===== graphics_drm.cpp ====="
+        grep -n -E "MinuiBackendDrm::Init|drmModeSetCrtc|DRM_CAP_DUMB_BUFFER" bootable/recovery/minui/graphics_drm.cpp || true
+
     - name: Set Swap Space
       uses: pierotofy/set-swap-space@master
       with:
