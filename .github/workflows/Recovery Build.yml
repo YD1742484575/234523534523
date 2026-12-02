@@ -146,6 +146,28 @@ jobs:
         repo sync -j$(nproc --all)
       working-directory: ${{ steps.pwd.outputs.workspace-folder }}
       continue-on-error: true
+      
+    - name: Inspect TWRP 11 DRM Source
+      shell: bash
+      run: |
+        set -euo pipefail
+
+        FILE="bootable/recovery/minuitwrp/graphics_drm.cpp"
+
+        if [ ! -f "$FILE" ]; then
+          echo "ERROR: graphics_drm.cpp not found"
+          find bootable/recovery -name graphics_drm.cpp
+          exit 1
+        fi
+
+        echo "===== Connector selection ====="
+        grep -n -A35 -B10 "kConnectorPriority" "$FILE" || true
+
+        echo "===== CRTC handling ====="
+        grep -n -A45 -B10 "disable_non_main_crtcs" "$FILE" || true
+
+        echo "===== Writeback handling ====="
+        grep -n "WRITEBACK" "$FILE" || true
 
     - name: Set Swap Space
       uses: pierotofy/set-swap-space@master
