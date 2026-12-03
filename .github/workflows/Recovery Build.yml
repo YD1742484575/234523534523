@@ -191,44 +191,39 @@ jobs:
         echo "===== Verify patch ====="
         sed -n '274,315p' bootable/recovery/minui/graphics_drm.cpp
 
-    - name: Add DRM Debug Logs
+    - name: Disable DRM Backend Test
       working-directory: workspace
       run: |
         python3 - <<'PY'
         from pathlib import Path
 
-        p = Path("bootable/recovery/minui/graphics_drm.cpp")
+        p = Path("bootable/recovery/minui/graphics.cpp")
         s = p.read_text()
 
-        s = s.replace(
-         "main_monitor_connector = FindMainMonitor(drm_fd, res, &selected_mode);",
-            'printf("DRM DEBUG: FindMainMonitor start\\n");\n'
-            "  main_monitor_connector = FindMainMonitor(drm_fd, res, &selected_mode);\n"
-            '  printf("DRM DEBUG: connector=%p mode=%u\\n", main_monitor_connector, selected_mode);'
-        )
+        marker = "backend = std::make_unique<MinuiBackendDrm>();"
+        pos = s.find(marker)
 
-            s = s.replace(
-                "main_monitor_crtc = find_crtc_for_connector(drm_fd, res, main_monitor_connector);",
-                'printf("DRM DEBUG: Find CRTC start\\n");\n'
-                "  main_monitor_crtc = find_crtc_for_connector(drm_fd, res, main_monitor_connector);\n"
-                '  printf("DRM DEBUG: crtc=%p\\n", main_monitor_crtc);'
-            )
+        if pos < 0:
+            raise SystemExit("ERROR: DRM backend code not found")
 
-        s = s.replace(
-            "GRSurfaceDrms[0] = GRSurfaceDrm::Create(drm_fd, width, height);",
-            'printf("DRM DEBUG: creating buffers %dx%d\\n", width, height);\n'
-            "  GRSurfaceDrms[0] = GRSurfaceDrm::Create(drm_fd, width, height);"
-        )
+        cond = s.rfind("if (!gr_draw)", 0, pos)
 
-        s = s.replace(
-            "if (!DrmEnableCrtc(drm_fd, main_monitor_crtc, GRSurfaceDrms[1])) {",
-            'printf("DRM DEBUG: enabling CRTC\\n");\n'
-            "  if (!DrmEnableCrtc(drm_fd, main_monitor_crtc, GRSurfaceDrms[1])) {"
+        if cond < 0:
+            raise SystemExit("ERROR: DRM condition not found")
+
+        s = s[:cond] + s[cond:].replace(
+            "if (!gr_draw)",
+            "if (false && !gr_draw)",
+            1
         )
 
         p.write_text(s)
-        print("DRM diagnostic logs inserted")
+
+        print("DRM backend disabled successfully")
         PY
+
+        echo "===== Verify ====="
+        sed -n '625,650p' bootable/recovery/minui/graphics.cpp
 
     - name: Set Swap Space
       uses: pierotofy/set-swap-space@master
