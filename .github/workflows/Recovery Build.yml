@@ -191,6 +191,45 @@ jobs:
         echo "===== Verify patch ====="
         sed -n '274,315p' bootable/recovery/minui/graphics_drm.cpp
 
+    - name: Add DRM Debug Logs
+      working-directory: workspace
+      run: |
+        python3 - <<'PY'
+        from pathlib import Path
+
+        p = Path("bootable/recovery/minui/graphics_drm.cpp")
+        s = p.read_text()
+
+        s = s.replace(
+         "main_monitor_connector = FindMainMonitor(drm_fd, res, &selected_mode);",
+            'printf("DRM DEBUG: FindMainMonitor start\\n");\n'
+            "  main_monitor_connector = FindMainMonitor(drm_fd, res, &selected_mode);\n"
+            '  printf("DRM DEBUG: connector=%p mode=%u\\n", main_monitor_connector, selected_mode);'
+        )
+
+            s = s.replace(
+                "main_monitor_crtc = find_crtc_for_connector(drm_fd, res, main_monitor_connector);",
+                'printf("DRM DEBUG: Find CRTC start\\n");\n'
+                "  main_monitor_crtc = find_crtc_for_connector(drm_fd, res, main_monitor_connector);\n"
+                '  printf("DRM DEBUG: crtc=%p\\n", main_monitor_crtc);'
+            )
+
+        s = s.replace(
+            "GRSurfaceDrms[0] = GRSurfaceDrm::Create(drm_fd, width, height);",
+            'printf("DRM DEBUG: creating buffers %dx%d\\n", width, height);\n'
+            "  GRSurfaceDrms[0] = GRSurfaceDrm::Create(drm_fd, width, height);"
+        )
+
+        s = s.replace(
+            "if (!DrmEnableCrtc(drm_fd, main_monitor_crtc, GRSurfaceDrms[1])) {",
+            'printf("DRM DEBUG: enabling CRTC\\n");\n'
+            "  if (!DrmEnableCrtc(drm_fd, main_monitor_crtc, GRSurfaceDrms[1])) {"
+        )
+
+        p.write_text(s)
+        print("DRM diagnostic logs inserted")
+        PY
+
     - name: Set Swap Space
       uses: pierotofy/set-swap-space@master
       with:
