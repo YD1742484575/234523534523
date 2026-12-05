@@ -147,6 +147,12 @@ jobs:
       working-directory: ${{ steps.pwd.outputs.workspace-folder }}
       continue-on-error: true
 
+    - name: Apply DRM Fix
+      run: |
+        cp $GITHUB_WORKSPACE/patches/graphics_drm.cpp \
+           bootable/recovery/minuitwrp/graphics_drm.cpp
+      working-directory: ${{ steps.pwd.outputs.workspace-folder }}
+
     - name: Set Swap Space
       uses: pierotofy/set-swap-space@master
       with:
