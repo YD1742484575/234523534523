@@ -334,9 +334,9 @@ static int drm_enable_crtc(drmModeAtomicReqPtr atomic_req) {
 
 static int drm_set_crtc(const drm_surface* surface) {
   uint32_t fb_id = surface ? surface->fb_id : 0;
-  uint32_t* connectors = surface ? &main_monitor_connector->connector_id : nullptr;
-  int connector_count = surface ? 1 : 0;
-  drmModeModeInfo* mode = surface ? &main_monitor_crtc->mode : nullptr;
+  uint32_t connectors[] = { main_monitor_connector->connector_id };
+  int connector_count = 1;
+  drmModeModeInfo* mode = surface ? &selected_mode_info : nullptr;
 
   return drmModeSetCrtc(drm_fd, main_monitor_crtc->crtc_id, fb_id, 0, 0,
                         connectors, connector_count, mode);
