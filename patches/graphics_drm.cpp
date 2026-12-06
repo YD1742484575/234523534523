@@ -610,28 +610,6 @@ static drmModeConnector *find_main_monitor(int fd, drmModeRes *resources,
     return main_monitor_connector;
 }
 
-static void disable_non_main_crtcs(int fd,
-                    drmModeRes *resources,
-                    drmModeCrtc* main_crtc) {
-  for (int i = 0; i < resources->count_connectors; i++) {
-    drmModeConnector* connector = drmModeGetConnector(fd, resources->connectors[i]);
-    if (!connector)
-      continue;
-
-    drmModeCrtc* crtc = find_crtc_for_connector(fd, resources, connector);
-    if (crtc && crtc->crtc_id != main_crtc->crtc_id) {
-      int ret = drmModeSetCrtc(fd, crtc->crtc_id, 0, 0, 0, nullptr, 0, nullptr);
-      if (ret)
-        printf("drmModeSetCrtc disable non-main crtc failed, ret=%d errno=%d (%s)\n",
-               ret, errno, strerror(errno));
-    }
-
-    if (crtc)
-      drmModeFreeCrtc(crtc);
-    drmModeFreeConnector(connector);
-  }
-}
-
 static void page_flip_complete(int fd __unused, unsigned int sequence __unused,
                                unsigned int tv_sec __unused, unsigned int tv_usec __unused,
                                void* user_data) {
@@ -738,9 +716,6 @@ static GRSurface* drm_init(minui_backend* backend __unused) {
     close(drm_fd);
     return nullptr;
   }
-
-  // Modified: 不再禁用非主 CRTC，避免多余的 drmModeSetCrtc 干扰主 connector 状态
-  // disable_non_main_crtcs(drm_fd, res, main_monitor_crtc);
 
   // Modified: 保存选中的模式到 selected_mode_info，不再覆盖 main_monitor_crtc->mode
   selected_mode_info = main_monitor_connector->modes[selected_mode];
