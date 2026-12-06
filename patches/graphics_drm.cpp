@@ -74,6 +74,9 @@ static GRSurface *draw_buf = nullptr;
 static drmModeCrtc *main_monitor_crtc;
 static drmModeConnector *main_monitor_connector;
 
+// Modified: 保存选中的显示模式，不再覆盖 main_monitor_crtc->mode
+static drmModeModeInfo selected_mode_info;
+
 static int drm_fd = -1;
 
 static bool current_blank_state = true;
@@ -332,6 +335,7 @@ static int drm_enable_crtc(drmModeAtomicReqPtr atomic_req) {
 }
 #endif
 
+// Modified: blank/unblank 都始终传递当前 connector，避免 MTK 报 connector has no crtc
 static int drm_set_crtc(const drm_surface* surface) {
   uint32_t fb_id = surface ? surface->fb_id : 0;
   uint32_t connectors[] = { main_monitor_connector->connector_id };
@@ -735,12 +739,14 @@ static GRSurface* drm_init(minui_backend* backend __unused) {
     return nullptr;
   }
 
-  disable_non_main_crtcs(drm_fd, res, main_monitor_crtc);
+  // Modified: 不再禁用非主 CRTC，避免多余的 drmModeSetCrtc 干扰主 connector 状态
+  // disable_non_main_crtcs(drm_fd, res, main_monitor_crtc);
 
-  main_monitor_crtc->mode = main_monitor_connector->modes[selected_mode];
+  // Modified: 保存选中的模式到 selected_mode_info，不再覆盖 main_monitor_crtc->mode
+  selected_mode_info = main_monitor_connector->modes[selected_mode];
 
-  int width = main_monitor_crtc->mode.hdisplay;
-  int height = main_monitor_crtc->mode.vdisplay;
+  int width = selected_mode_info.hdisplay;
+  int height = selected_mode_info.vdisplay;
 
   printf("width: %d, height: %d\n", width, height);
 
@@ -777,12 +783,23 @@ static GRSurface* drm_init(minui_backend* backend __unused) {
 
   current_buffer = 0;
 
-  drm_blank(nullptr, false);
+  // Modified: 移除 drm_init 末尾强制 unblank，避免 blank/unblank 顺序混乱
+  // drm_blank(nullptr, false);
 
   return draw_buf;
 }
 
 static GRSurface* drm_flip(minui_backend* backend __unused) {
+    // Modified: 首次 flip 时启用 CRTC，替代 drm_init 中的强制 unblank
+    if (current_blank_state) {
+        int ret = drm_set_crtc(drm_surfaces[current_buffer]);
+        if (!ret)
+            current_blank_state = false;
+        else
+            printf("drm_set_crtc initial unblank failed, ret=%d errno=%d (%s)\n",
+                   ret, errno, strerror(errno));
+    }
+
     memcpy(drm_surfaces[current_buffer]->base.data,
             draw_buf->data, draw_buf->height * draw_buf->row_bytes);
     update_plane_fb();
