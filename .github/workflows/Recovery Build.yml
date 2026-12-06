@@ -149,10 +149,26 @@ jobs:
 
     - name: Apply DRM Fix
       run: |
+        # 1. 覆盖 graphics_drm.cpp（保留你之前的修改）
         cp $GITHUB_WORKSPACE/patches/graphics_drm.cpp \
            bootable/recovery/minuitwrp/graphics_drm.cpp
-      working-directory: ${{ steps.pwd.outputs.workspace-folder }}
 
+        # 2. 强制关闭 TW_SCREEN_BLANK_ON_BOOT
+        sed -i 's/^TW_SCREEN_BLANK_ON_BOOT.*/TW_SCREEN_BLANK_ON_BOOT := false/' \
+            device/alps/oppo6891/BoardConfig.mk
+
+        # 3. 从 minuitwrp 的 Android.mk 中移除 graphics_drm.cpp
+        sed -i '/graphics_drm.cpp/d' \
+            bootable/recovery/minuitwrp/Android.mk
+
+        # 4. 验证
+        echo "=== BoardConfig.mk check ==="
+        grep -n "TW_SCREEN_BLANK_ON_BOOT" device/alps/oppo6891/BoardConfig.mk || true
+        echo "=== minuitwrp Android.mk check ==="
+        grep -n "graphics_drm\|graphics_fbdev" \
+             bootable/recovery/minuitwrp/Android.mk || true
+      working-directory: ${{ steps.pwd.outputs.workspace-folder }}
+      
     - name: Set Swap Space
       uses: pierotofy/set-swap-space@master
       with:
