@@ -335,26 +335,29 @@ static int drm_enable_crtc(drmModeAtomicReqPtr atomic_req) {
 }
 #endif
 
-// Modified: blank/unblank 都始终传递当前 connector，避免 MTK 报 connector has no crtc
-static int drm_set_crtc(const drm_surface* surface) {
-  uint32_t fb_id = surface ? surface->fb_id : 0;
-  uint32_t connectors[] = { main_monitor_connector->connector_id };
-  int connector_count = 1;
-  drmModeModeInfo* mode = surface ? &selected_mode_info : nullptr;
+// Modified: blank 时使用标准 DRM 关屏形式，不传 connector，避免 MTK 返回 EINVAL
+static int drm_disable_crtc() {
+  return drmModeSetCrtc(drm_fd, main_monitor_crtc->crtc_id, 0, 0, 0,
+                        nullptr, 0, nullptr);
+}
 
-  return drmModeSetCrtc(drm_fd, main_monitor_crtc->crtc_id, fb_id, 0, 0,
-                        connectors, connector_count, mode);
+// Modified: unblank 时传 connector + fb + mode
+static int drm_enable_crtc(const drm_surface* surface) {
+  uint32_t connectors[] = { main_monitor_connector->connector_id };
+  return drmModeSetCrtc(drm_fd, main_monitor_crtc->crtc_id, surface->fb_id,
+                        0, 0, connectors, 1, &selected_mode_info);
 }
 
 static void drm_blank(minui_backend* backend __unused, bool blank) {
   if (blank == current_blank_state)
     return;
 
-  int ret = drm_set_crtc(blank ? nullptr : drm_surfaces[current_buffer]);
+  int ret = blank ? drm_disable_crtc()
+                  : drm_enable_crtc(drm_surfaces[current_buffer]);
   if (!ret) {
     current_blank_state = blank;
   } else {
-    printf("drmModeSetCrtc %s failed, ret=%d errno=%d (%s)\n",
+    printf("drm %s failed, ret=%d errno=%d (%s)\n",
            blank ? "blank" : "unblank", ret, errno, strerror(errno));
   }
 }
@@ -622,11 +625,11 @@ static void update_plane_fb() {
                             drm_surfaces[current_buffer]->fb_id,
                             DRM_MODE_PAGE_FLIP_EVENT, &ongoing_flip);
   if (ret) {
-    printf("drmModePageFlip failed, ret=%d errno=%d (%s); falling back to drmModeSetCrtc\n",
+    printf("drmModePageFlip failed, ret=%d errno=%d (%s); falling back to drm_enable_crtc\n",
            ret, errno, strerror(errno));
-    ret = drm_set_crtc(drm_surfaces[current_buffer]);
+    ret = drm_enable_crtc(drm_surfaces[current_buffer]);
     if (ret)
-      printf("drmModeSetCrtc flip fallback failed, ret=%d errno=%d (%s)\n",
+      printf("drm_enable_crtc flip fallback failed, ret=%d errno=%d (%s)\n",
              ret, errno, strerror(errno));
     return;
   }
@@ -767,11 +770,11 @@ static GRSurface* drm_init(minui_backend* backend __unused) {
 static GRSurface* drm_flip(minui_backend* backend __unused) {
     // Modified: 首次 flip 时启用 CRTC，替代 drm_init 中的强制 unblank
     if (current_blank_state) {
-        int ret = drm_set_crtc(drm_surfaces[current_buffer]);
+        int ret = drm_enable_crtc(drm_surfaces[current_buffer]);
         if (!ret)
             current_blank_state = false;
         else
-            printf("drm_set_crtc initial unblank failed, ret=%d errno=%d (%s)\n",
+            printf("drm_enable_crtc initial unblank failed, ret=%d errno=%d (%s)\n",
                    ret, errno, strerror(errno));
     }
 
@@ -783,7 +786,13 @@ static GRSurface* drm_flip(minui_backend* backend __unused) {
 }
 
 static void drm_exit(minui_backend* backend __unused) {
-    drm_blank(nullptr, true);
+    if (!current_blank_state) {
+        int ret = drm_disable_crtc();
+        if (ret)
+            printf("drm_disable_crtc on exit failed, ret=%d errno=%d (%s)\n",
+                   ret, errno, strerror(errno));
+        current_blank_state = true;
+    }
     drm_destroy_surface(drm_surfaces[0]);
     drm_destroy_surface(drm_surfaces[1]);
     close(drm_fd);
