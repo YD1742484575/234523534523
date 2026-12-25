@@ -1,0 +1,384 @@
+
+Message handler (watch for unhandled messages):
+  Handler (com.android.server.audio.AudioService$AudioHandler) {1b501f3} @ 108992
+    Looper (AudioService, tid 196) {59c0eb0}
+      Message 0: { when=+860ms what=31 obj=com.android.server.audio.AudioService$SetModeDeathHandler@c0c1129 target=com.android.server.audio.AudioService$AudioHandler }
+      (Total messages: 1, polling=true, quitting=false)
+
+MediaFocusControl dump time: 下午8:53:20
+
+Audio Focus stack entries (last is top of stack):
+  source:android.os.BinderProxy@87a3c2a -- pack: cn.kaiheila -- client: android.media.AudioManager@409719acn.kaiheila.model.cases.voice.glue.KookRoomHelper$$ExternalSyntheticLambda20@fbe7acb -- gain: GAIN_TRANSIENT_EXCLUSIVE -- flags: DELAY_OK -- loss: none -- notified: true -- uid: 10334 -- attr: AudioAttributes: usage=USAGE_VOICE_COMMUNICATION content=CONTENT_TYPE_SPEECH flags=0x800 tags= bundle=null -- sdk:30
+
+
+No external focus policy
+
+
+
+ Notify on duck:  true
+
+ In ring or call: false
+
+
+
+Audio event log: focus commands as seen by MediaFocusControl
+12-25 20:52:44:981 requestAudioFocus() from uid/pid 10334/8381 clientId=android.media.AudioManager@409719acn.kaiheila.model.cases.voice.glue.KookRoomHelper$$ExternalSyntheticLambda20@fbe7acb callingPack=cn.kaiheila req=4 flags=0x1 sdk=30
+Multi Audio Focus enabled :false
+
+Stream volumes (device: index)
+- STREAM_VOICE_CALL:
+   Muted: false
+   Muted Internally: false
+   PhoneMuted: false
+   Min: 1
+   Max: 7
+   streamVolume:4
+   Current: 1 (earpiece): 1, 2 (speaker): 5, 20 (bt_sco_hs): 4, 80 (bt_a2dp): 5, 40000000 (default): 5
+   Devices: bt_sco_hs
+- STREAM_SYSTEM:
+   Muted: true
+   Muted Internally: false
+   PhoneMuted: false
+   Min: 0
+   Max: 16
+   streamVolume:0
+   Current: 1 (earpiece): 14, 2 (speaker): 1, 20 (bt_sco_hs): 1, 40000000 (default): 14
+   Devices: bt_sco_hs
+- STREAM_RING:
+   Muted: false
+   Muted Internally: false
+   PhoneMuted: false
+   Min: 0
+   Max: 16
+   streamVolume:1
+   Current: 1 (earpiece): 14, 2 (speaker): 1, 20 (bt_sco_hs): 1, 40000000 (default): 14
+   Devices: bt_sco_hs
+- STREAM_MUSIC:
+   Muted: false
+   Muted Internally: false
+   PhoneMuted: false
+   Min: 0
+   Max: 16
+   streamVolume:10
+   Current: 1 (earpiece): 1, 2 (speaker): 4, 20 (bt_sco_hs): 10, 80 (bt_a2dp): 8, 8000 (remote_submix): 10, 40000000 (default): 10
+   Devices: bt_sco_hs
+- STREAM_ALARM:
+   Muted: false
+   Muted Internally: false
+   PhoneMuted: false
+   Min: 1 w/o perm:4
+   Max: 16
+   streamVolume:12
+   Current: 2 (speaker): 11, 40000000 (default): 12
+   Devices: bt_sco_hs
+- STREAM_NOTIFICATION:
+   Muted: true
+   Muted Internally: false
+   PhoneMuted: false
+   Min: 0
+   Max: 16
+   streamVolume:0
+   Current: 40000000 (default): 11
+   Devices: bt_sco_hs
+- STREAM_BLUETOOTH_SCO:
+   Muted: false
+   Muted Internally: false
+   PhoneMuted: false
+   Min: 1
+   Max: 15
+   streamVolume:7
+   Current: 20 (bt_sco_hs): 7, 40000000 (default): 8
+   Devices: bt_sco_hs
+- STREAM_SYSTEM_ENFORCED:
+   Muted: true
+   Muted Internally: false
+   PhoneMuted: false
+   Min: 0
+   Max: 16
+   streamVolume:0
+   Current: 1 (earpiece): 14, 2 (speaker): 1, 20 (bt_sco_hs): 1, 40000000 (default): 14
+   Devices: bt_sco_hs
+- STREAM_DTMF:
+   Muted: false
+   Muted Internally: false
+   PhoneMuted: false
+   Min: 0
+   Max: 16
+   streamVolume:9
+   Current: 1 (earpiece): 2, 2 (speaker): 11, 20 (bt_sco_hs): 9, 80 (bt_a2dp): 11, 40000000 (default): 11
+   Devices: bt_sco_hs
+- STREAM_TTS:
+   Muted: false
+   Muted Internally: false
+   PhoneMuted: false
+   Min: 0
+   Max: 16
+   streamVolume:4
+   Current: 1 (earpiece): 1, 2 (speaker): 4, 20 (bt_sco_hs): 10, 80 (bt_a2dp): 8, 8000 (remote_submix): 10, 40000000 (default): 10
+   Devices: speaker
+- STREAM_ACCESSIBILITY:
+   Muted: false
+   Muted Internally: false
+   PhoneMuted: false
+   Min: 0
+   Max: 15
+   streamVolume:9
+   Current: 1 (earpiece): 1, 2 (speaker): 4, 20 (bt_sco_hs): 9, 80 (bt_a2dp): 8, 8000 (remote_submix): 9, 40000000 (default): 9
+   Devices: bt_sco_hs
+- STREAM_ASSISTANT:
+   Muted: false
+   Muted Internally: false
+   PhoneMuted: false
+   Min: 0
+   Max: 15
+   streamVolume:9
+   Current: 1 (earpiece): 1, 2 (speaker): 4, 20 (bt_sco_hs): 9, 80 (bt_a2dp): 8, 8000 (remote_submix): 9, 40000000 (default): 9
+   Devices: bt_sco_hs
+
+- mute affected streams = 0x6f
+
+Volume Groups (device: index)
+- VOLUME GROUP AUDIO_STREAM_ACCESSIBILITY:
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 9
+   Devices: bt_sco_hs
+- VOLUME GROUP AUDIO_STREAM_ALARM:
+   Min: 1
+   Max: 16
+   Current: 40000000 (default): 12
+   Devices: bt_sco_hs
+- VOLUME GROUP AUDIO_STREAM_DTMF:
+   Min: 0
+   Max: 16
+   Current: 40000000 (default): 14
+   Devices: bt_sco_hs
+- VOLUME GROUP AUDIO_STREAM_ENFORCED_AUDIBLE:
+   Min: 0
+   Max: 16
+   Current: 40000000 (default): 14
+   Devices: bt_sco_hs
+- VOLUME GROUP AUDIO_STREAM_MUSIC:
+   Min: 0
+   Max: 16
+   Current: 40000000 (default): 10
+   Devices: bt_sco_hs
+- VOLUME GROUP AUDIO_STREAM_NOTIFICATION:
+   Min: 0
+   Max: 16
+   Current: 40000000 (default): 11
+   Devices: bt_sco_hs
+- VOLUME GROUP AUDIO_STREAM_RING:
+   Min: 0
+   Max: 16
+   Current: 40000000 (default): 14
+   Devices: bt_sco_hs
+- VOLUME GROUP AUDIO_STREAM_SYSTEM:
+   Min: 0
+   Max: 16
+   Current: 40000000 (default): 14
+   Devices: bt_sco_hs
+- VOLUME GROUP AUDIO_STREAM_VOICE_CALL:
+   Min: 1
+   Max: 7
+   Current: 40000000 (default): 5
+   Devices: bt_sco_hs
+- VOLUME GROUP AUDIO_STREAM_ASSISTANT:
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 9
+   Devices: bt_sco_hs
+- VOLUME GROUP AUDIO_STREAM_CALL_ASSISTANT:
+   Min: 0
+   Max: 16
+   Current: 40000000 (default): 10
+   Devices: bt_sco_hs
+
+Ringer mode: 
+- mode (internal) = VIBRATE
+- mode (external) = VIBRATE
+- zen mode:ZEN_MODE_OFF
+- ringer mode affected streams = 0xa6 (STREAM_SYSTEM,STREAM_RING,STREAM_NOTIFICATION,STREAM_SYSTEM_ENFORCED)
+- ringer mode muted streams = 0xa2 (STREAM_SYSTEM,STREAM_NOTIFICATION,STREAM_SYSTEM_ENFORCED)
+- delegate = ZenModeHelper
+
+Audio routes:
+  mMainType=0x0
+  mBluetoothName=QCY Melobuds ANC
+
+Other state:
+  mVolumeController=VolumeController(android.os.BinderProxy@d13fcae,mVisible=false)
+  mSafeMediaVolumeState=SAFE_MEDIA_VOLUME_ACTIVE
+  mSafeMediaVolumeIndex=100
+  mSafeUsbMediaVolumeIndex=100
+  mSafeUsbMediaVolumeDbfs=-37.0
+  sIndependentA11yVolume=false
+  mPendingVolumeCommand=null
+  mMusicActiveMs=1
+  mMcc=460
+  mCameraSoundForced=false
+  mHasVibrator=true
+  mVolumePolicy=VolumePolicy[volumeDownToEnterSilent=true,volumeUpToExitSilent=true,doNotDisturbWhenSilent=false,vibrateToSilentDebounce=400]
+  mAvrcpAbsVolSupported=false
+  mIsSingleVolume=false
+  mUseFixedVolume=false
+  mFixedVolumeDevices=0x1000,0x800,0x200000,0x40000,0x80000
+  mExtVolumeController=null
+  mHdmiCecSink=false
+  mHdmiAudioSystemClient=null
+  mHdmiPlaybackClient=null
+  mHdmiTvClient=null
+  mHdmiSystemAudioSupported=false
+  mHdmiCecVolumeControlEnabled=false
+  mIsCallScreeningModeSupported=true
+  mic mute FromSwitch=false FromRestrictions=false FromApi=false from system=false
+Audio policies:
+Audio event log: dynamic policy events (logged when command received by AudioService)
+
+PlaybackActivityMonitor dump time: 下午8:53:20
+
+  playback listeners:
+ (S)com.android.server.audio.PlaybackActivityMonitor$PlayMonitorClient@513ca4f (S)com.android.server.audio.PlaybackActivityMonitor$PlayMonitorClient@92b65dc (S)com.android.server.audio.PlaybackActivityMonitor$PlayMonitorClient@4ab96e5 (S)com.android.server.audio.PlaybackActivityMonitor$PlayMonitorClient@f2735ba
+
+
+  players:
+  AudioPlaybackConfiguration piid:15 type:android.media.SoundPool u/pid:10092/2587 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+  AudioPlaybackConfiguration piid:23 type:android.media.SoundPool u/pid:10093/2819 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+  AudioPlaybackConfiguration piid:31 type:android.media.SoundPool u/pid:10092/2587 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+  AudioPlaybackConfiguration piid:39 type:android.media.SoundPool u/pid:1000/1626 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+  AudioPlaybackConfiguration piid:47 type:android.media.SoundPool u/pid:10092/2587 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+  AudioPlaybackConfiguration piid:55 type:android.media.SoundPool u/pid:10209/4053 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+  AudioPlaybackConfiguration piid:63 type:android.media.SoundPool u/pid:10156/4590 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+  AudioPlaybackConfiguration piid:71 type:android.media.SoundPool u/pid:10152/5601 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+  AudioPlaybackConfiguration piid:79 type:android.media.SoundPool u/pid:10334/8381 state:idle attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+  AudioPlaybackConfiguration piid:87 type:android.media.SoundPool u/pid:10334/8381 state:idle attr:AudioAttributes: usage=USAGE_VOICE_COMMUNICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+
+  ducked players piids:
+
+  muted player piids:
+
+  banned uids:
+
+Audio event log: playback activity as reported through PlayerBase
+12-25 20:51:47:475 new player piid:15 uid/pid:10092/2587 type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+12-25 20:51:47:691 new player piid:23 uid/pid:10093/2819 type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+12-25 20:51:47:782 new player piid:31 uid/pid:10092/2587 type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+12-25 20:51:47:917 new player piid:39 uid/pid:1000/1626 type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+12-25 20:51:48:364 new player piid:47 uid/pid:10092/2587 type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+12-25 20:51:54:308 new player piid:55 uid/pid:10209/4053 type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+12-25 20:51:54:539 player piid:47 state:started
+12-25 20:51:55:005 new player piid:63 uid/pid:10156/4590 type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+12-25 20:51:56:768 new player piid:71 uid/pid:10152/5601 type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+12-25 20:52:24:554 new player piid:79 uid/pid:10334/8381 type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+12-25 20:52:24:559 new player piid:87 uid/pid:10334/8381 type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_VOICE_COMMUNICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+12-25 20:52:50:632 player piid:87 state:started
+
+  allowed capture policies:
+
+RecordActivityMonitor dump time: 下午8:53:20
+riid 95; active? true
+  session:25 -- source client=VOICE_COMMUNICATION, dev=1ch 48000Hz ENCODING_PCM_16BIT -- uid:10334 -- patch:49 -- pack:cn.kaiheila -- format client=1ch 48000Hz ENCODING_PCM_16BIT, dev=1ch 48000Hz ENCODING_PCM_16BIT -- silenced:false -- effects client='Automatic Gain Control' , dev='Automatic Gain Control' 
+
+
+Audio event log: recording activity received by AudioService
+12-25 20:52:48:939 rec update riid:95 uid:10334 session:25 src:VOICE_COMMUNICATION pack:cn.kaiheila
+
+AudioDeviceBroker:
+  Message handler (watch for unhandled messages):
+    Handler (com.android.server.audio.AudioDeviceBroker$BrokerHandler) {decbc6b} @ 109066
+      Looper (AudioDeviceBroker, tid 197) {4f703c8}
+        (Total messages: 0, polling=true, quitting=false)
+
+  Preferred devices for strategy:
+
+  Connected devices:
+    [DeviceInfo: type:0x20 (bt_sco_hs) name:QCY Melobuds ANC addr:1C:52:16:4F:53:AE codec: 0]
+    [DeviceInfo: type:0x80000008 (bt_sco_hs) name:QCY Melobuds ANC addr:1C:52:16:4F:53:AE codec: 0]
+    [DeviceInfo: type:0x80 (bt_a2dp) name:QCY Melobuds ANC addr:1C:52:16:4F:53:AE codec: 4000000]
+
+  APM Connected device (A2DP sink only):
+     type:0x80 (bt_a2dp) addr:0x80:1C:52:16:4F:53:AE
+
+  mForcedUseForComm: FORCE_BT_SCO
+  mForcedUseForCommExt: FORCE_BT_SCO
+  mModeOwnerPid: 8381
+  Speakerphone clients:
+    pid: 8381 on: false cb: android.os.BinderProxy@87a3c2a
+
+  mBluetoothHeadset: android.bluetooth.BluetoothHeadset@117691
+  mBluetoothHeadsetDevice: 1C:52:16:4F:53:AE
+  mScoAudioState: SCO_STATE_ACTIVE_INTERNAL
+  mScoAudioMode: SCO_MODE_VIRTUAL_CALL
+  Sco clients:
+    pid: 8381 cb: android.os.BinderProxy@87a3c2a
+
+  mHearingAid: null
+  mA2dp: android.bluetooth.BluetoothA2dp@9536af2
+  mAvrcpAbsVolSupported: false
+
+SoundEffects:
+  Message handler (watch for unhandled messages):
+  Handler (com.android.server.audio.SoundEffectsHelper$SfxHandler) {503bc61} @ 109068
+    Looper (AS.SfxWorker, tid 195) {a02f386}
+      (Total messages: 0, polling=true, quitting=false)
+  Default attenuation (dB): -6
+Audio event log: Sound Effects Loading
+12-25 20:51:47:915 effects loading started
+12-25 20:51:47:918 effect /system/media/audio/ui/KeypressInvalid.ogg rejected by SoundPool
+12-25 20:51:47:972 effect KeypressStandard.ogg loaded
+12-25 20:51:47:990 effect Effect_Tick.ogg loaded
+12-25 20:51:48:030 effect KeypressSpacebar.ogg loaded
+12-25 20:51:48:068 effect KeypressDelete.ogg loaded
+12-25 20:51:48:096 effect KeypressReturn.ogg loaded
+12-25 20:51:48:096 effects loading completed
+
+
+
+Event logs:
+Audio event log: phone state (logged after successful call to AudioSystem.setPhoneState(int, int))
+12-25 20:52:44:954 setMode(MODE_IN_COMMUNICATION) from package=cn.kaiheila pid=8381 selected mode=MODE_IN_COMMUNICATION by pid=8381
+12-25 20:52:47:932 setMode(MODE_IN_COMMUNICATION) from package=cn.kaiheila pid=8381 selected mode=MODE_IN_COMMUNICATION by pid=8381
+12-25 20:52:48:000 setMode(MODE_IN_COMMUNICATION) from package=cn.kaiheila pid=8381 selected mode=MODE_IN_COMMUNICATION by pid=8381
+
+
+Audio event log: wired/A2DP/hearing aid device connection
+12-25 20:51:48:183 BT profile service: connecting A2DP profile
+12-25 20:51:48:447 BT profile service: connecting HEADSET profile
+12-25 20:51:49:135 onBluetoothA2dpActiveDeviceChange addr=1C:52:16:4F:53:AE event=DEVICE_CONFIG_CHANGE
+12-25 20:51:49:135 A2dp config change ignored (scheduled connection change)
+12-25 20:51:49:197 A2DP sink connected: device addr=1C:52:16:4F:53:AE state=2 codec=AUDIO_FORMAT_AAC vol=8
+12-25 20:52:48:074 startBluetoothSco()) from u/pid:10334/8381
+
+
+Audio event log: force use (logged before setForceUse() is executed)
+12-25 20:51:45:904 setForceUse(FOR_SYSTEM, FORCE_NONE) due to AudioService ctor
+12-25 20:51:45:905 setForceUse(FOR_ENCODED_SURROUND, FORCE_NONE) due to readPersistedSettings
+12-25 20:51:45:905 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-25 20:51:45:953 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/1626
+12-25 20:51:47:766 setForceUse(FOR_COMMUNICATION, FORCE_NONE) due to resetBluetoothSco
+12-25 20:51:47:766 setForceUse(FOR_RECORD, FORCE_NONE) due to resetBluetoothSco
+12-25 20:51:47:915 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/1626
+12-25 20:51:47:921 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-25 20:51:47:921 setForceUse(FOR_ENCODED_SURROUND, FORCE_NONE) due to readPersistedSettings
+12-25 20:51:47:949 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/1626
+12-25 20:51:49:199 setForceUse(FOR_MEDIA, FORCE_NONE) due to setBluetoothA2dpOn(true) from u/pid:1000/1626 src:onSetA2dpSinkConnectionState
+12-25 20:52:44:979 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:10334/8381
+12-25 20:52:44:982 setForceUse(FOR_COMMUNICATION, FORCE_NONE) due to setNewModeOwner
+12-25 20:52:47:994 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:10334/8381
+12-25 20:52:48:068 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:10334/8381
+12-25 20:52:48:099 setForceUse(FOR_COMMUNICATION, FORCE_NONE) due to setSpeakerphoneOn(false) from u/pid:10334/8381
+12-25 20:52:48:447 setForceUse(FOR_COMMUNICATION, FORCE_BT_SCO) due to BtHelper.receiveBtEvent
+12-25 20:52:48:724 setForceUse(FOR_RECORD, FORCE_BT_SCO) due to BtHelper.receiveBtEvent
+12-25 20:52:48:810 setForceUse(FOR_VIBRATE_RINGING, FORCE_BT_SCO) due to muteRingerModeStreams() from u/pid:1000/1626
+
+
+Audio event log: volume changes (logged when command received by AudioService)
+12-25 20:51:49:133 VolumeStreamState.muteInternally(stream:STREAM_MUSIC, muted)
+12-25 20:51:49:199 onSetA2dpSinkConnectionState dev:0x80 volIdx:80
+12-25 20:51:49:284 avrcpSupportsAbsoluteVolume addr=1C:52:16:4F:53:AE support=false
+12-25 20:51:49:793 VolumeStreamState.muteInternally(stream:STREAM_MUSIC, unmuted)
+12-25 20:51:50:979 setStreamVolume(stream:STREAM_BLUETOOTH_SCO index:7 flags:0x0) from com.android.bluetooth
+
+
+Supported System Usages:
+	USAGE_CALL_ASSISTANT
